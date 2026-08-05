@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mobile-bot-panel
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEB_ADMIN_PASSWORD
+        sync: false
+      - key: WEB_SECRET_KEY
+        generateValue: true
+      - key: DB_FILE
+        value: bot.db
